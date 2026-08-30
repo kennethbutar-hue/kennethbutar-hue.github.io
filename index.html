@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenneth Butar — Business & Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1319;
+    --panel:#151C24;
+    --panel-2:#1B2430;
+    --line:#2A3542;
+    --text:#EDEFF3;
+    --muted:#8B96A5;
+    --amber:#E8A33D;
+    --blue:#5DA9E9;
+    --green:#57C08A;
+    --radius:10px;
+    --mono:'JetBrains Mono', monospace;
+    --sans:'IBM Plex Sans', sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(93,169,233,0.08), transparent 60%),
+      radial-gradient(1000px 500px at -10% 20%, rgba(232,163,61,0.06), transparent 60%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;}
+  ::selection{background:var(--amber);color:#0E1319;}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(14,19,25,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:56px;}
+  .brand{font-family:var(--mono);font-weight:700;font-size:14px;letter-spacing:0.5px;display:flex;align-items:center;gap:8px;}
+  .brand .dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);}
+  .navlinks{display:flex;gap:22px;font-family:var(--mono);font-size:12.5px;color:var(--muted);}
+  .navlinks a{text-decoration:none;transition:color .2s;padding:4px 0;border-bottom:1px solid transparent;}
+  .navlinks a:hover{color:var(--text);border-color:var(--amber);}
+  @media (max-width:640px){.navlinks{display:none;}}
+
+  /* HERO / TERMINAL */
+  .hero{padding:64px 0 40px;}
+  .term{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    box-shadow:0 20px 60px -20px rgba(0,0,0,0.6);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;
+    padding:10px 14px;background:var(--panel-2);border-bottom:1px solid var(--line);
+  }
+  .term-bar span{width:10px;height:10px;border-radius:50%;background:#3A4553;}
+  .term-title{margin-left:8px;font-family:var(--mono);font-size:11.5px;color:var(--muted);}
+  .term-body{padding:22px 20px 26px;font-family:var(--mono);font-size:14px;}
+  .term-body .prompt{color:var(--green);}
+  .term-body .query{color:var(--text);}
+  #typed{white-space:pre-wrap;word-break:break-word;}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--amber);vertical-align:-3px;animation:blink 1s step-end infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .result{
+    margin-top:18px;padding-top:18px;border-top:1px dashed var(--line);
+    opacity:0;transform:translateY(6px);transition:opacity .5s ease, transform .5s ease;
+  }
+  .result.show{opacity:1;transform:translateY(0);}
+  .result .row1{color:var(--muted);font-size:12px;margin-bottom:10px;}
+  .result h1{
+    font-family:var(--sans);font-size:clamp(28px,5vw,42px);margin:0 0 6px;line-height:1.15;
+    letter-spacing:-0.5px;
+  }
+  .result h1 .accent{color:var(--amber);}
+  .result .role{color:var(--blue);font-family:var(--mono);font-size:14px;margin:0 0 14px;}
+  .result p.summary{color:var(--muted);max-width:56ch;margin:0 0 20px;font-size:15px;}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono);font-size:12.5px;text-decoration:none;
+    padding:10px 16px;border-radius:6px;border:1px solid var(--line);
+    transition:border-color .2s, background .2s, transform .2s;
+    display:inline-flex;align-items:center;gap:6px;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn.primary{background:var(--amber);color:#0E1319;border-color:var(--amber);font-weight:600;}
+  .btn.primary:hover{background:#f0b357;}
+  .btn.ghost:hover{border-color:var(--blue);color:var(--blue);}
+
+  /* SECTION SCAFFOLDING */
+  section{padding:56px 0;}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:22px;}
+  .sec-head .tbl{font-family:var(--mono);color:var(--muted);font-size:12px;}
+  .sec-head h2{font-size:20px;margin:0;letter-spacing:-0.3px;}
+  .sec-head .rule{flex:1;height:1px;background:var(--line);}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease, transform .6s ease;}
+  .reveal.show{opacity:1;transform:translateY(0);}
+
+  /* TABLE CARDS (experience) */
+  .db-table{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-bottom:18px;background:var(--panel);}
+  .db-head{
+    display:flex;justify-content:space-between;align-items:center;
+    padding:14px 18px;background:var(--panel-2);cursor:pointer;
+    border-bottom:1px solid var(--line);
+  }
+  .db-head:hover{background:#212B38;}
+  .db-head .left{display:flex;align-items:center;gap:10px;}
+  .pk{font-family:var(--mono);font-size:10px;color:var(--amber);border:1px solid rgba(232,163,61,0.4);padding:1px 6px;border-radius:4px;}
+  .db-head .name{font-family:var(--mono);font-weight:600;font-size:14.5px;}
+  .db-head .meta{color:var(--muted);font-size:12.5px;font-family:var(--mono);}
+  .chev{transition:transform .3s ease;color:var(--muted);}
+  .db-table.open .chev{transform:rotate(180deg);}
+  .db-rows{max-height:0;overflow:hidden;transition:max-height .4s ease;}
+  .db-table.open .db-rows{max-height:600px;}
+  .db-rows ul{list-style:none;margin:0;padding:14px 18px 18px;}
+  .db-rows li{
+    padding:9px 0 9px 20px;position:relative;color:#C9D1DB;font-size:14px;
+    border-top:1px solid var(--line);
+  }
+  .db-rows li:first-child{border-top:none;}
+  .db-rows li::before{content:"›";position:absolute;left:0;color:var(--blue);font-family:var(--mono);}
+
+  /* PROJECT / SCHEMA */
+  .schema{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+    padding:22px 20px;margin-bottom:20px;
+  }
+  .schema-title{font-family:var(--mono);font-weight:600;font-size:15px;margin:0 0 4px;}
+  .schema-sub{color:var(--muted);font-size:12.5px;font-family:var(--mono);margin:0 0 18px;}
+  .erd{
+    display:grid;grid-template-columns:repeat(auto-fit, minmax(120px,1fr));gap:10px;margin-bottom:20px;
+  }
+  .erd-node{
+    border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:var(--panel-2);
+    font-family:var(--mono);font-size:12px;text-align:center;color:var(--blue);
+    position:relative;
+  }
+  .erd-node.center{color:var(--amber);border-color:rgba(232,163,61,0.4);}
+  .proj-desc{color:#C9D1DB;font-size:14.5px;margin:0 0 18px;}
+  .stat-row{display:flex;gap:28px;flex-wrap:wrap;padding-top:14px;border-top:1px dashed var(--line);}
+  .stat{font-family:var(--mono);}
+  .stat .num{font-size:26px;font-weight:700;color:var(--green);}
+  .stat .label{font-size:11.5px;color:var(--muted);}
+
+  /* SKILLS QUERY */
+  .query-box{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:8px;background:var(--panel);
+    padding:10px 14px;margin-bottom:18px;font-family:var(--mono);font-size:13.5px;
+  }
+  .query-box .lead{color:var(--green);white-space:nowrap;}
+  .query-box input{
+    flex:1;background:transparent;border:none;color:var(--text);font-family:var(--mono);font-size:13.5px;
+    outline:none;min-width:0;
+  }
+  .query-box input::placeholder{color:#54606F;}
+  .skill-count{color:var(--muted);font-size:11.5px;white-space:nowrap;}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;}
+  .badge{
+    font-family:var(--mono);font-size:12.5px;padding:6px 12px;border-radius:16px;
+    border:1px solid var(--line);background:var(--panel);color:#C9D1DB;
+    transition:opacity .2s, transform .2s;
+  }
+  .badge.hide{display:none;}
+  .badge.tag-tool{border-color:rgba(93,169,233,0.4);}
+  .badge.tag-method{border-color:rgba(232,163,61,0.4);}
+  .badge.tag-lang{border-color:rgba(87,192,138,0.4);}
+
+  .subgrid{display:flex;gap:16px;font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:14px;}
+  .legend{display:flex;align-items:center;gap:6px;}
+  .swatch{width:9px;height:9px;border-radius:50%;}
+
+  /* CERTS TABLE */
+  .cert-table{width:100%;border-collapse:collapse;font-family:var(--mono);font-size:13px;}
+  .cert-table th{text-align:left;color:var(--muted);font-weight:500;font-size:11px;padding:0 0 10px;border-bottom:1px solid var(--line);text-transform:uppercase;letter-spacing:0.5px;}
+  .cert-table td{padding:11px 0;border-bottom:1px solid var(--line);color:#C9D1DB;}
+  .cert-table tr:last-child td{border-bottom:none;}
+  .cert-table .ok{color:var(--green);}
+
+  /* CONTACT / FOOTER */
+  .contact-card{
+    border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);
+    padding:32px 28px;text-align:center;
+  }
+  .contact-card h2{margin:0 0 8px;font-size:22px;}
+  .contact-card p{color:var(--muted);margin:0 0 22px;font-size:14.5px;}
+  .contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+
+  footer{padding:28px 0 50px;text-align:center;font-family:var(--mono);font-size:11.5px;color:#54606F;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important;animation-iteration-count:1 !important;transition-duration:0.01ms !important;scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span>kenneth_butar.db</div>
+    <div class="navlinks">
+      <a href="#profile">profile</a>
+      <a href="#experience">experience</a>
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="term">
+      <div class="term-bar">
+        <span></span><span></span><span></span>
+        <span class="term-title">candidates.sql — connected</span>
+      </div>
+      <div class="term-body">
+        <div><span class="prompt">postgres=#</span> <span class="query" id="typed"></span><span class="cursor" id="cursor"></span></div>
+        <div class="result" id="result">
+          <div class="row1">1 row returned</div>
+          <h1 id="profile">Kenneth <span class="accent">Butar</span></h1>
+          <p class="role">business_administration | concentration: management_information_systems</p>
+          <p class="summary">Business Administration student concentrating in MIS, with hands-on experience turning business requirements into working systems &mdash; requirements docs, ERDs, wireframes, and SQL-backed builds. Comfortable in SQL, Python, and Power BI.</p>
+          <div class="cta-row">
+            <a class="btn primary" href="mailto:kennethbutar@gmail.com">Email me →</a>
+            <a class="btn ghost" href="tel:9809008944">980-900-8944</a>
+            <a class="btn ghost" href="#" onclick="return false;">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tbl">TABLE</span><h2>experience</h2><span class="rule"></span>
+    </div>
+
+    <div class="db-table reveal open">
+      <div class="db-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="left">
+          <span class="pk">PK</span>
+          <span class="name">systems_analyst_intern</span>
+        </div>
+        <div class="left">
+          <span class="meta">C and A Junk Removal LLC · May 2024 – Aug 2025</span>
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </div>
+      <div class="db-rows">
+        <ul>
+          <li>Led full systems analysis process to translate a manual, phone-based booking process into a digital scheduling system — requirements gathering, wireframe design, ERD development, data flow mapping</li>
+          <li>Built a client-to-company scheduling system from the ground up, applying structured systems design methods to solve a real operational problem for a small business</li>
+          <li>Supported growth of the company's digital presence through technology implementation aligned with business requirements</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="db-table reveal">
+      <div class="db-head" onclick="this.parentElement.classList.toggle('open')">
+        <div class="left">
+          <span class="pk">PK</span>
+          <span class="name">move_and_release_associate</span>
+        </div>
+        <div class="left">
+          <span class="meta">Ross Distribution Center · Jan 2023 – Aug 2023</span>
+          <svg class="chev" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </div>
+      </div>
+      <div class="db-rows">
+        <ul>
+          <li>Analyzed logistics data and documented inventory movement to improve outbound efficiency</li>
+          <li>Processed approximately 1,500 units per shift while maintaining strict safety and accuracy standards</li>
+          <li>Streamlined warehouse workflow processes supporting the daily distribution of 10,000+ packages</li>
+          <li>Prepared and price-tagged 600+ products weekly to ensure retail readiness and on-time distribution</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tbl">SCHEMA</span><h2>projects</h2><span class="rule"></span>
+    </div>
+
+    <div class="schema reveal">
+      <p class="schema-title">hair_salon_management_system</p>
+      <p class="schema-sub">Systems Analysis Project — East Carolina University, MIS Coursework · Jan 2026 – May 2026</p>
+
+      <div class="erd">
+        <div class="erd-node center">Customer</div>
+        <div class="erd-node">Appointment</div>
+        <div class="erd-node">Employee</div>
+        <div class="erd-node">Service</div>
+      </div>
+
+      <p class="proj-desc">Analyzed 30 business processes for a hair salon to identify inefficiencies across scheduling, customer management, and daily operations. Translated business requirements into 20 system requirements and business rules, then designed an ERD and SQLite database to organize customer, appointment, employee, and service data. Collaborated with a team on wireframes and a functional system solution.</p>
+
+      <div class="stat-row">
+        <div class="stat"><div class="num" data-target="30">0</div><div class="label">processes analyzed</div></div>
+        <div class="stat"><div class="num" data-target="20">0</div><div class="label">system requirements defined</div></div>
+        <div class="stat"><div class="num" data-target="63" data-suffix="%">0%</div><div class="label">faster info retrieval (69s → 26s)</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tbl">QUERY</span><h2>skills</h2><span class="rule"></span>
+    </div>
+
+    <div class="reveal">
+      <div class="query-box">
+        <span class="lead">WHERE skill LIKE</span>
+        <input id="skillFilter" type="text" placeholder="type to filter... e.g. 'sql'" autocomplete="off">
+        <span class="skill-count" id="skillCount">14 rows</span>
+      </div>
+
+      <div class="badges" id="badgeWrap">
+        <span class="badge tag-tool">SQL</span>
+        <span class="badge tag-tool">Python</span>
+        <span class="badge tag-tool">Power BI</span>
+        <span class="badge tag-tool">Microsoft Excel</span>
+        <span class="badge tag-tool">Microsoft Office Suite</span>
+        <span class="badge tag-method">Agile</span>
+        <span class="badge tag-method">BPM</span>
+        <span class="badge tag-method">ERD</span>
+        <span class="badge tag-method">Systems Documentation</span>
+        <span class="badge tag-lang">English</span>
+        <span class="badge tag-lang">Romanian</span>
+        <span class="badge tag-lang">Spanish</span>
+        <span class="badge tag-tool">AWS Cloud Foundations</span>
+        <span class="badge tag-tool">Cisco Packet Tracer</span>
+      </div>
+
+      <div class="subgrid">
+        <div class="legend"><span class="swatch" style="background:var(--blue)"></span>tools</div>
+        <div class="legend"><span class="swatch" style="background:var(--amber)"></span>methodologies</div>
+        <div class="legend"><span class="swatch" style="background:var(--green)"></span>languages</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="tbl">TABLE</span><h2>certifications</h2><span class="rule"></span>
+    </div>
+    <div class="reveal">
+      <table class="cert-table">
+        <thead><tr><th>certification</th><th>status</th></tr></thead>
+        <tbody>
+          <tr><td>AWS Cloud Foundations</td><td class="ok">✓ complete</td></tr>
+          <tr><td>DevOps Foundations</td><td class="ok">✓ complete</td></tr>
+          <tr><td>Project Management Foundations</td><td class="ok">✓ complete</td></tr>
+          <tr><td>Cisco Packet Tracer</td><td class="ok">✓ complete</td></tr>
+          <tr><td>Road to Hire Scholar (Award)</td><td class="ok">✓ May 2020 – Jan 2025</td></tr>
+          <tr><td>B.S. Business Administration (MIS), East Carolina University</td><td class="ok">✓ May 2026</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <h2>Let's connect →</h2>
+      <p>Open to Business & Data Analyst roles — reach out any time.</p>
+      <div class="contact-links">
+        <a class="btn primary" href="mailto:kennethbutar@gmail.com">kennethbutar@gmail.com</a>
+        <a class="btn ghost" href="tel:9809008944">980-900-8944</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>Charlotte, NC · built with SQL on the brain</footer>
+
+<script>
+  // Typing effect
+  const q = "SELECT * FROM candidates WHERE name = 'Kenneth Butar';";
+  const typedEl = document.getElementById('typed');
+  const cursorEl = document.getElementById('cursor');
+  const resultEl = document.getElementById('result');
+  let i = 0;
+  function typeStep(){
+    if(i <= q.length){
+      typedEl.textContent = q.slice(0, i);
+      i++;
+      setTimeout(typeStep, 28);
+    } else {
+      setTimeout(()=>{
+        cursorEl.style.display='none';
+        resultEl.classList.add('show');
+      }, 300);
+    }
+  }
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    typedEl.textContent = q;
+    cursorEl.style.display='none';
+    resultEl.classList.add('show');
+  } else {
+    typeStep();
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // Animated counters
+  const counters = document.querySelectorAll('.num');
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const el = e.target;
+        const target = parseInt(el.dataset.target, 10);
+        const suffix = el.dataset.suffix || '';
+        let cur = 0;
+        const step = Math.max(1, Math.round(target/40));
+        const tick = ()=>{
+          cur += step;
+          if(cur >= target){ el.textContent = target + suffix; }
+          else { el.textContent = cur + suffix; requestAnimationFrame(tick); }
+        };
+        tick();
+        cio.unobserve(el);
+      }
+    });
+  }, {threshold:0.4});
+  counters.forEach(el=>cio.observe(el));
+
+  // Skill query filter
+  const filterInput = document.getElementById('skillFilter');
+  const badges = document.querySelectorAll('#badgeWrap .badge');
+  const countEl = document.getElementById('skillCount');
+  filterInput.addEventListener('input', ()=>{
+    const v = filterInput.value.trim().toLowerCase();
+    let shown = 0;
+    badges.forEach(b=>{
+      const match = b.textContent.toLowerCase().includes(v);
+      b.classList.toggle('hide', !match);
+      if(match) shown++;
+    });
+    countEl.textContent = shown + ' row' + (shown===1?'':'s');
+  });
+</script>
+
+</body>
+</html>
